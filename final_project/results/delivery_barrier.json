@@ -1,0 +1,15 @@
+{
+  "realtime": {
+    "views": "20",
+    "watch_seconds": "3141"
+  },
+  "raw_unique": {
+    "events": "26"
+  },
+  "kafka_offsets": [
+    {
+      "_partition": "0",
+      "offset": "83"
+    }
+  ]
+}

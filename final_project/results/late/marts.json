@@ -1,0 +1,1 @@
+{"context": {"dag_id": "cinema_dwh", "end": "2026-01-04T00:00:00Z", "run_id": "late__1795854429252956303", "start": "2026-01-01T00:00:00Z", "task_id": "marts"}, "generation": "43d0de3ea95540ae923e9e69834e6a72", "prefix": "runs/37d7aa8939bb887dcf5ac179/marts/43d0de3ea95540ae923e9e69834e6a72", "rows": {"country": 4, "joined": 20, "minutes": 20, "top5": 12, "words": 11}}

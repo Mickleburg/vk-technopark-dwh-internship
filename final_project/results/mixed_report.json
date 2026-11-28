@@ -1,0 +1,116 @@
+[
+  {
+    "minute": "2026-01-01 00:01:00",
+    "content_id": "0",
+    "views": "1",
+    "watch_seconds": "60"
+  },
+  {
+    "minute": "2026-01-01 00:02:00",
+    "content_id": "1",
+    "views": "1",
+    "watch_seconds": "71"
+  },
+  {
+    "minute": "2026-01-01 01:00:00",
+    "content_id": "2",
+    "views": "1",
+    "watch_seconds": "82"
+  },
+  {
+    "minute": "2026-01-01 02:00:00",
+    "content_id": "3",
+    "views": "1",
+    "watch_seconds": "93"
+  },
+  {
+    "minute": "2026-01-01 03:00:00",
+    "content_id": "4",
+    "views": "1",
+    "watch_seconds": "104"
+  },
+  {
+    "minute": "2026-01-01 04:00:00",
+    "content_id": "5",
+    "views": "1",
+    "watch_seconds": "115"
+  },
+  {
+    "minute": "2026-01-01 05:00:00",
+    "content_id": "6",
+    "views": "1",
+    "watch_seconds": "126"
+  },
+  {
+    "minute": "2026-01-01 11:59:00",
+    "content_id": "0",
+    "views": "1",
+    "watch_seconds": "137"
+  },
+  {
+    "minute": "2026-01-01 12:00:00",
+    "content_id": "1",
+    "views": "1",
+    "watch_seconds": "148"
+  },
+  {
+    "minute": "2026-01-01 12:00:00",
+    "content_id": "2",
+    "views": "1",
+    "watch_seconds": "159"
+  },
+  {
+    "minute": "2026-01-01 23:59:00",
+    "content_id": "3",
+    "views": "1",
+    "watch_seconds": "170"
+  },
+  {
+    "minute": "2026-01-02 00:00:00",
+    "content_id": "4",
+    "views": "1",
+    "watch_seconds": "181"
+  },
+  {
+    "minute": "2026-01-02 00:00:00",
+    "content_id": "5",
+    "views": "1",
+    "watch_seconds": "192"
+  },
+  {
+    "minute": "2026-01-02 01:00:00",
+    "content_id": "6",
+    "views": "1",
+    "watch_seconds": "203"
+  },
+  {
+    "minute": "2026-01-02 03:46:00",
+    "content_id": "0",
+    "views": "1",
+    "watch_seconds": "214"
+  },
+  {
+    "minute": "2026-01-02 09:20:00",
+    "content_id": "1",
+    "views": "1",
+    "watch_seconds": "225"
+  },
+  {
+    "minute": "2026-01-02 23:59:00",
+    "content_id": "2",
+    "views": "1",
+    "watch_seconds": "236"
+  },
+  {
+    "minute": "2026-01-03 00:00:00",
+    "content_id": "3",
+    "views": "1",
+    "watch_seconds": "247"
+  },
+  {
+    "minute": "2026-01-03 00:00:00",
+    "content_id": "4",
+    "views": "1",
+    "watch_seconds": "258"
+  }
+]

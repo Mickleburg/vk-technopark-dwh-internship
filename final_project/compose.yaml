@@ -1,0 +1,214 @@
+name: cinema-final
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  image: cinema-final:airflow2.10.5-spark3.5.4
+  user: "50000:0"
+  environment: &env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__DEFAULT_TIMEZONE: utc
+    AIRFLOW__CORE__PARALLELISM: "1"
+    AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
+    AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+    AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL: "60"
+    AIRFLOW__WEBSERVER__WORKERS: "1"
+    AIRFLOW__WEBSERVER__WEB_SERVER_WORKER_TIMEOUT: "120"
+    AIRFLOW__WEBSERVER__WORKER_REFRESH_INTERVAL: "0"
+    AIRFLOW__WEBSERVER__SECRET_KEY: cinema-local-secret
+    AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
+    AIRFLOW_USER: ${AIRFLOW_USER:-student}
+    AIRFLOW_PASSWORD: ${AIRFLOW_PASSWORD:-student}
+    PYTHONPATH: /opt/airflow:/opt/airflow/jobs:/opt/airflow/scripts
+    PYSPARK_PYTHON: /usr/local/bin/python
+    PYSPARK_SUBMIT_ARGS: --driver-memory 512m pyspark-shell
+    JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -XX:ParallelGCThreads=1 -XX:ConcGCThreads=1
+    SPARK_LOCAL_IP: 127.0.0.1
+    OPENBLAS_NUM_THREADS: "1"
+    OMP_NUM_THREADS: "1"
+    TZ: UTC
+    S3_ENDPOINT: http://rustfs:9000
+    S3_BUCKET: cinema
+    AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-cinemastudent}
+    AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-cinemastudent-secret}
+    AWS_DEFAULT_REGION: us-east-1
+    AWS_EC2_METADATA_DISABLED: "true"
+    AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+    AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    KAFKA_BOOTSTRAP: kafka:9092
+    CLICKHOUSE_URL: http://clickhouse:8123
+  volumes:
+    - ./dags:/opt/airflow/dags:ro
+    - ./jobs:/opt/airflow/jobs:ro
+    - ./scripts:/opt/airflow/scripts:ro
+    - ./sql:/opt/airflow/sql:ro
+    - ./data:/opt/airflow/data:ro
+    - ./results:/opt/airflow/results
+    - airflow-logs:/opt/airflow/logs
+
+services:
+  kafka:
+    image: apache/kafka:3.9.0
+    mem_limit: 512m
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_NUM_PARTITIONS: "1"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx256m -XX:ActiveProcessorCount=2
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: [CMD-SHELL, /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list]
+      interval: 20s
+      timeout: 15s
+      retries: 15
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8.14.39
+    mem_limit: 640m
+    environment:
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    ports:
+      - "127.0.0.1:${CLICKHOUSE_PORT:-8125}:8123"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./docker/clickhouse.xml:/etc/clickhouse-server/config.d/resources.xml:ro
+      - ./docker/users.xml:/etc/clickhouse-server/users.d/resources.xml:ro
+    healthcheck:
+      test: [CMD, clickhouse-client, --query, SELECT 1]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  volume-init:
+    image: alpine:3.21
+    user: "0:0"
+    volumes:
+      - s3-data:/data
+      - s3-logs:/logs
+    command: [sh, -ec, "chown -R 10001:10001 /data /logs"]
+
+  rustfs:
+    image: rustfs/rustfs@sha256:ed9210d6411d77ffceb70d94b964a3cb7d225983368bc25bebe01e995293dcc2
+    user: "10001:10001"
+    mem_limit: 320m
+    depends_on:
+      volume-init: {condition: service_completed_successfully}
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-cinemastudent}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-cinemastudent-secret}
+      RUSTFS_OBS_LOG_DIRECTORY: /logs
+      TOKIO_WORKER_THREADS: "2"
+    ports:
+      - "127.0.0.1:${S3_PORT:-9500}:9000"
+      - "127.0.0.1:${S3_CONSOLE_PORT:-9501}:9001"
+    volumes:
+      - s3-data:/data
+      - s3-logs:/logs
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:9000/health]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  postgres:
+    image: postgres:16.6-bookworm
+    mem_limit: 160m
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U airflow -d airflow]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  init:
+    <<: *app
+    depends_on:
+      postgres: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+      clickhouse: {condition: service_healthy}
+      rustfs: {condition: service_healthy}
+    environment:
+      <<: *env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_USER:-student}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_PASSWORD:-student}
+      _AIRFLOW_WWW_USER_FIRSTNAME: Student
+      _AIRFLOW_WWW_USER_LASTNAME: Cinema
+      _AIRFLOW_WWW_USER_ROLE: Admin
+      _AIRFLOW_WWW_USER_EMAIL: student@example.com
+    command: [python, /opt/airflow/scripts/bootstrap.py]
+
+  archive:
+    <<: *app
+    mem_limit: 160m
+    depends_on:
+      init: {condition: service_completed_successfully}
+    environment:
+      <<: *env
+      CONNECTION_CHECK_MAX_COUNT: "0"
+    command: [python, /opt/airflow/scripts/archive.py]
+    restart: unless-stopped
+
+  scheduler:
+    <<: *app
+    mem_limit: 1500m
+    depends_on:
+      init: {condition: service_completed_successfully}
+    command: scheduler
+    restart: unless-stopped
+
+  webserver:
+    <<: *app
+    mem_limit: 512m
+    depends_on:
+      init: {condition: service_completed_successfully}
+    command: webserver
+    ports:
+      - "127.0.0.1:${AIRFLOW_PORT:-8085}:8080"
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:8080/health]
+      interval: 20s
+      timeout: 10s
+      retries: 20
+    restart: unless-stopped
+
+  tools:
+    <<: *app
+    profiles: [tools]
+    environment:
+      <<: *env
+      CONNECTION_CHECK_MAX_COUNT: "0"
+    command: [python, /opt/airflow/scripts/verify.py]
+
+volumes:
+  kafka-data:
+  clickhouse-data:
+  s3-data:
+  s3-logs:
+  postgres-data:
+  airflow-logs:

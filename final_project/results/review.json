@@ -1,0 +1,376 @@
+{
+  "checked_at": "2026-11-28T10:29:50.224864+00:00",
+  "clean_volumes": true,
+  "manual_interventions": false,
+  "requirements_checked": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "packaged_business_results_equal": true,
+  "unique_dag_runs": 6,
+  "distinct_task_instances": 36,
+  "executed_task_attempts": 42,
+  "summary": {
+    "ok": true,
+    "scheduled_runs": 3,
+    "repeated_same_run": true,
+    "frozen_input": true,
+    "business_fields_equal": true,
+    "other_dates_unchanged": true,
+    "rdd_dataframe_equal": true,
+    "oracle_equal": true,
+    "late_profile_applied": true,
+    "duplicate_delivery_safe": true,
+    "partial_publication_safe": true,
+    "boundary": "2026-01-06 00:00:00",
+    "initial_views": 19,
+    "final_views": 20,
+    "final_watch_seconds": 3141,
+    "history_versions": 7,
+    "rows": {
+      "minutes": 20,
+      "country": 4,
+      "top5": 12,
+      "words": 11
+    },
+    "empty_period_safe": true,
+    "frontier_gap_safe": true
+  },
+  "runs": [
+    {
+      "phase": "scheduled",
+      "run_id": "scheduled__2026-01-01T00:00:00+00:00",
+      "run_type": "scheduled",
+      "state": "success",
+      "start": "2026-01-01T00:00:00+00:00",
+      "end": "2026-01-02T00:00:00+00:00",
+      "conf": {},
+      "tasks": [
+        {
+          "task_id": "freeze",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "history",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "marts",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "publish",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "validate",
+          "state": "success",
+          "try_number": 1
+        }
+      ]
+    },
+    {
+      "phase": "scheduled",
+      "run_id": "scheduled__2026-01-02T00:00:00+00:00",
+      "run_type": "scheduled",
+      "state": "success",
+      "start": "2026-01-02T00:00:00+00:00",
+      "end": "2026-01-03T00:00:00+00:00",
+      "conf": {},
+      "tasks": [
+        {
+          "task_id": "freeze",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "history",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "marts",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "publish",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "validate",
+          "state": "success",
+          "try_number": 1
+        }
+      ]
+    },
+    {
+      "phase": "scheduled",
+      "run_id": "scheduled__2026-01-03T00:00:00+00:00",
+      "run_type": "scheduled",
+      "state": "success",
+      "start": "2026-01-03T00:00:00+00:00",
+      "end": "2026-01-04T00:00:00+00:00",
+      "conf": {},
+      "tasks": [
+        {
+          "task_id": "freeze",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "history",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "marts",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "publish",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "validate",
+          "state": "success",
+          "try_number": 1
+        }
+      ]
+    },
+    {
+      "phase": "repeat",
+      "run_id": "scheduled__2026-01-01T00:00:00+00:00",
+      "run_type": "scheduled",
+      "state": "success",
+      "start": "2026-01-01T00:00:00+00:00",
+      "end": "2026-01-02T00:00:00+00:00",
+      "conf": {},
+      "tasks": [
+        {
+          "task_id": "freeze",
+          "state": "success",
+          "try_number": 2
+        },
+        {
+          "task_id": "history",
+          "state": "success",
+          "try_number": 2
+        },
+        {
+          "task_id": "marts",
+          "state": "success",
+          "try_number": 2
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 2
+        },
+        {
+          "task_id": "publish",
+          "state": "success",
+          "try_number": 2
+        },
+        {
+          "task_id": "validate",
+          "state": "success",
+          "try_number": 2
+        }
+      ]
+    },
+    {
+      "phase": "late",
+      "run_id": "late__1795861270020187357",
+      "run_type": "manual",
+      "state": "success",
+      "start": "2026-01-01T00:00:00+00:00",
+      "end": "2026-01-02T00:00:00+00:00",
+      "conf": {
+        "end": "2026-01-04T00:00:00Z",
+        "start": "2026-01-01T00:00:00Z"
+      },
+      "tasks": [
+        {
+          "task_id": "freeze",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "history",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "marts",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "publish",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "validate",
+          "state": "success",
+          "try_number": 1
+        }
+      ]
+    },
+    {
+      "phase": "empty",
+      "run_id": "empty__2026-01-05__1795861387714856128",
+      "run_type": "manual",
+      "state": "success",
+      "start": "2026-01-01T00:00:00+00:00",
+      "end": "2026-01-02T00:00:00+00:00",
+      "conf": {
+        "end": "2026-01-06T00:00:00Z",
+        "start": "2026-01-05T00:00:00Z"
+      },
+      "tasks": [
+        {
+          "task_id": "freeze",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "history",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "marts",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "publish",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "validate",
+          "state": "success",
+          "try_number": 1
+        }
+      ]
+    },
+    {
+      "phase": "empty",
+      "run_id": "empty__2026-01-04__1795861564957536650",
+      "run_type": "manual",
+      "state": "success",
+      "start": "2026-01-01T00:00:00+00:00",
+      "end": "2026-01-02T00:00:00+00:00",
+      "conf": {
+        "end": "2026-01-05T00:00:00Z",
+        "start": "2026-01-04T00:00:00Z"
+      },
+      "tasks": [
+        {
+          "task_id": "freeze",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "history",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "marts",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "publish",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "validate",
+          "state": "success",
+          "try_number": 1
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    ".dockerignore": "366bbaf30ca0ca5e0d615b209085a5a16cc25440bae6b9ab45ebb8419e97f3bb",
+    ".env.example": "457bf6b24cd92005e41121d477e3ab40967c66e7c9bd1be30a40fe03877203ff",
+    "compose.yaml": "995e185324fa66f95fc247d2c641fe88d588de066c3cce6fe2d871f39a8aba35",
+    "dags/cinema.py": "9b9b68e246b2ca8e72031dd2fbc281481f5f254c1c789881ceb2f05e65f44dcc",
+    "data/fixture/catalogue.jsonl": "8f0b5dd1bedd792536f4957a2805eed8c2de6936563102e29e425e386f771ccf",
+    "data/fixture/events.jsonl": "45874c8e004ab0018e3009ca3f3100271ad80b4fb89566fca84e05cb29283a09",
+    "data/fixture/manifest.json": "2f21ba6c95aea597ea53c0220c8f1b0c19c8e868edb7473d54b87f6fd0c7cd36",
+    "data/fixture/profile_changes.jsonl": "be8d844c9609e763e1ce2915b6c6a6c4013cbc527d662ca008d7cfa2482baf8c",
+    "docker/clickhouse.xml": "35f8a18bc54651563df69af72f149c5b6e24d44d868d835f40b2763c8d4e8749",
+    "docker/Dockerfile": "d511a5efed60f57040898a23e1223237b6d1a3ae29826ecd1f891352ba7460f5",
+    "docker/users.xml": "438acb5001c73ac7da135a9dd0c7af57f80ee961579e00e6afba2a2a49be9208",
+    "jobs/pipeline.py": "2648bcea06e63ec944cf54461e1803abb5ba8f64992f8a514235f8dc57496a71",
+    "jobs/publish.py": "a9c735a4d904a1c72382a71833d0547a436a7e00aead538e7e39c71a282cd190",
+    "jobs/run.py": "6f775e591b3e18cd81d2d71d976c012845fbc08812f3db7b45ed987e2a21a2a9",
+    "scripts/archive.py": "dd1a6921ca1bb96902faec289883460f5932765c24ca4be96c3c26eeecd8633c",
+    "scripts/bootstrap.py": "b2bc02cbd15a33e0ed90e0f8c8390b1bb44f676f5771a376f3cfa73733fa3756",
+    "scripts/common.py": "3323ee1d4d649e8e39d6fffce797e51f949be8afb70ca35998b53963b19b029d",
+    "scripts/edge_checks.py": "6f7e9b0b6d0b299fb4a2f15ca199734545fbba1a96885973cc0b897cfcff2653",
+    "scripts/generate_data.py": "bc7a8a713a73afe1f75102ed364fb7e9f1751de142ec5970218de28d038bde48",
+    "scripts/oracle.py": "fbe055780a7b753d205f8c4e82142e57ec289ae1aacf3d791ae2ab4fedb48bc2",
+    "scripts/replay.py": "f12a88273e487e14098b9c9c19efd2edd4b1aba41debbbf3712c14e0e8d139cd",
+    "scripts/replay_kafka.py": "16e11941b5ac0daf882ea78e5172c3e73d01883aacef2092469ca3664736f2be",
+    "scripts/requirements.txt": "061ae23771ad58d94aba7774f005645c1f2d281ad2b53d894b12ee27665d96b3",
+    "scripts/trigger.py": "5652a34931bb3a93e019340cba86d11292b029c693ee91a259e5c835a46db043",
+    "scripts/verify.py": "d35cfaf054a427de27f2fa300e2192cd83e453bf15bc19a7ba618ecd735abb91",
+    "sql/ddl.sql": "caf4c5c790ec64cb83842960e983e3e890b11835bc4f7f24f757273d51bc7c9d",
+    "sql/reports.sql": "6b317fb0646bf3d17536fce058a1a4b7202f432c4b6cd3b3322fc21e9b6d4483"
+  },
+  "main_stack_restart_ok": true,
+  "persisted_metrics": {
+    "views": "20",
+    "seconds": "3141"
+  }
+}

@@ -1,0 +1,15 @@
+InMemoryTableScan [event_id#0, user_id#2L, event_time#1, content_id#4L, watch_time_seconds#5L, category#76, duration_seconds#77L, country#42, subscription_tier#43, valid_from#44, valid_to#45, day#152]
+   +- InMemoryRelation [event_id#0, user_id#2L, event_time#1, content_id#4L, watch_time_seconds#5L, category#76, duration_seconds#77L, country#42, subscription_tier#43, valid_from#44, valid_to#45, day#152], StorageLevel(disk, memory, deserialized, 1 replicas)
+         +- Project [event_id#0, user_id#2L, event_time#1, content_id#4L, watch_time_seconds#5L, category#76, duration_seconds#77L, country#42, subscription_tier#43, valid_from#44, valid_to#45, cast(event_time#1 as date) AS day#152]
+            +- BroadcastHashJoin [user_id#2L], [user_id#41L], LeftOuter, BuildRight, ((event_time#1 >= valid_from#44) AND (isnull(valid_to#45) OR (event_time#1 < valid_to#45))), false
+               :- Project [content_id#4L, event_id#0, event_time#1, user_id#2L, watch_time_seconds#5L, category#76, duration_seconds#77L]
+               :  +- BroadcastHashJoin [content_id#4L], [content_id#75L], LeftOuter, BuildRight, false
+               :     :- Project [event_id#0, event_time#1, user_id#2L, content_id#4L, watch_time_seconds#5L]
+               :     :  +- Filter (isnotnull(event_type#3) AND (event_type#3 = view))
+               :     :     +- FileScan parquet [event_id#0,event_time#1,user_id#2L,event_type#3,content_id#4L,watch_time_seconds#5L] Batched: false, DataFilters: [isnotnull(event_type#3), (event_type#3 = view)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/tmpzr3pqd50/prepared/events], PartitionFilters: [], PushedFilters: [IsNotNull(event_type), EqualTo(event_type,view)], ReadSchema: struct<event_id:string,event_time:timestamp,user_id:bigint,event_type:string,content_id:bigint,wa...
+               :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=43]
+               :        +- Filter isnotnull(content_id#75L)
+               :           +- FileScan parquet [content_id#75L,category#76,duration_seconds#77L] Batched: false, DataFilters: [isnotnull(content_id#75L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/tmpzr3pqd50/prepared/catalogue], PartitionFilters: [], PushedFilters: [IsNotNull(content_id)], ReadSchema: struct<content_id:bigint,category:string,duration_seconds:bigint>
+               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=47]
+                  +- Filter (isnotnull(user_id#41L) AND isnotnull(valid_from#44))
+                     +- FileScan parquet [user_id#41L,country#42,subscription_tier#43,valid_from#44,valid_to#45] Batched: false, DataFilters: [isnotnull(user_id#41L), isnotnull(valid_from#44)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/tmp/tmpzr3pqd50/history/profiles], PartitionFilters: [], PushedFilters: [IsNotNull(user_id), IsNotNull(valid_from)], ReadSchema: struct<user_id:bigint,country:string,subscription_tier:string,valid_from:timestamp,valid_to:times...

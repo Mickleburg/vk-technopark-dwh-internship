@@ -1,0 +1,1 @@
+{"context": {"dag_id": "cinema_dwh", "end": "2026-01-06T00:00:00Z", "run_id": "empty__2026-01-05__1795854729998416743", "start": "2026-01-05T00:00:00Z", "task_id": "history"}, "generation": "d1e040456661463197521a35e893e06c", "prefix": "runs/d9454115ba3cba678dd96a4f/history/d1e040456661463197521a35e893e06c", "rows": {"profiles": 7}}
